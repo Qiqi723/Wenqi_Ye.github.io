@@ -7,9 +7,9 @@ redirect_from:
   - /about.html
 ---
 
-I am an M.S. student in Computer Engineering at the **University of California, San Diego**, advised by [Prof. Zhijian Liu](https://zhijianliu.com). I also work as an **Inference Engineer at [Inco AI](https://inco.ai)** on [Splash](https://github.com/incoai/splash), a local inference engine for LLMs and video generation on Apple silicon.
+I am an M.S. student in Computer Engineering at the **University of California, San Diego**, advised by [Prof. Zhijian Liu](https://zhijianliu.com). I contribute to [Splash](https://github.com/incoai/splash), [Inco AI](https://inco.ai)’s open-source inference engine for Apple silicon. I work on speculative decoding and recurrent state management for language models, and I optimize sparse attention and Metal kernels for video generation.
 
-I work on making large models run fast and fit in memory: speculative decoding, recurrent-state (Gated DeltaNet / SSM) inference, sparse attention for video diffusion, and GPU kernels in Metal and CUDA. I received my B.Eng. in Electronic Information Engineering from the joint program of UESTC and the University of Glasgow.
+I received my B.Eng. in Electronic Information Engineering from the joint program of UESTC and the University of Glasgow.
 
 **I am looking for ML systems / inference engineering internships.** [CV (PDF)](files/Wenqi_Ye_Resume.pdf) · [Email](mailto:w4ye@ucsd.edu) · [GitHub](https://github.com/Qiqi723)
 
@@ -18,15 +18,15 @@ News
 
 - **Nov 2026** — Our [MiniMax-H3 showcase](https://h3-showcase.pages.dev/) shows text/image/video-to-video with audio running on a single 48 GB MacBook Pro.
 - **Oct 2026** — Integrated [ReplaySSM](https://arxiv.org/abs/2610.13778) into Splash's Gated DeltaNet decode path.
-- **Sep 2026** — Started my M.S. at UC San Diego and joined Inco AI as an Inference Engineer.
+- **Sep 2026** — Started my M.S. at UC San Diego and began contributing to [Splash](https://github.com/incoai/splash).
 - **Feb 2026** — [DiffuCell](https://doi.org/10.1016/j.engappai.2025.113507) published in *Engineering Applications of Artificial Intelligence*.
 - **Sep 2025** — My first-author paper on multi-active-IRS wireless networks appeared at IEEE PIMRC 2025.
 
-Work Experience
+Open Source Contributions
 ======
 
-### [Inco AI](https://inco.ai) — Inference Engineer
-*Sep 2026 – Present · Project: [Splash](https://github.com/incoai/splash)*
+### [Splash](https://github.com/incoai/splash) — LLM Inference and Video Generation
+*Sep 2026 – Present · [My pull requests](https://github.com/incoai/splash/pulls?q=is%3Apr+author%3AQiqi723)*
 
 #### ReplaySSM for Gated DeltaNet speculative decoding
 
@@ -62,6 +62,9 @@ Splash runs [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) text-, ima
 | Reference video, 832×480, 10 s | Pika-6: 1,908 s, 12.9 GB | mlx-serve: 2,842 s, 46.3 GB |
 | Text to video, 1344×768, 10 s | VDN-8: 1,275 s, 12.7 GB | FreeVideo: 1,645 s, 44.4 GB |
 | First frame to video, 1344×768, 8 s | VDN-8: 1,134 s, 11.1 GB | FreeVideo: 1,477 s, 43.4 GB |
+
+Work Experience
+======
 
 ### Transcomputing — AI Inference Engineer
 *2026*
