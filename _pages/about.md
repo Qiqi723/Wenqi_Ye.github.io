@@ -16,6 +16,7 @@ I received my B.Eng. in Electronic Information Engineering from the joint progra
 News
 ======
 
+- **Dec 2026** — In a [Pika-6 experiment on M4](#pika-6), a 480p video job took 34 min 43 s with sparse attention versus 40 min with dense attention. This was one matched pair of runs.
 - **Nov 2026** — Our [MiniMax-H3 showcase](https://h3-showcase.pages.dev/) shows text/image/video-to-video with audio running on a single 48 GB MacBook Pro.
 - **Oct 2026** — Integrated [ReplaySSM](https://arxiv.org/abs/2610.13778) into Splash's Gated DeltaNet decode path.
 - **Sep 2026** — Started my M.S. at UC San Diego and began contributing to [Splash](https://github.com/incoai/splash).
@@ -51,7 +52,23 @@ Setup: Qwen3.5-4B target with a DFlash2 draft, FP32 GDN state, 8-row verify bloc
 
 Splash runs [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) text-, image- and video-conditioned video generation with sound on one Mac, using an int8 Metal engine. My work focuses on the quality models VDN-8 and Pika-6.
 
-- **Training-free block-sparse attention.** Pika-6 runs dense attention at every clip length, and short VDN-8 clips are nearly dense. Following Sol-H3, I score 64-token block pairs from pooled queries and keys, keep blocks above a per-query-block threshold (mean + τ·std), always keep keyframe, text and audio tokens dense, and approximate skipped blocks with centroids merged by log-sum-exp. By our estimate this cuts Pika-6 DiT compute from about 95 to about 38 PFLOP per 15 s clip at 80% sparsity; measurements are in progress.
+##### Pika-6 on Apple M4
+{: #pika-6}
+
+I implemented and tested a training-free sparse attention variant in my own research build of Splash. The first two of six denoising steps use dense attention. In later steps, I keep the first two transformer blocks and QKFIX layers dense. For the remaining eligible layers, I select video blocks per query using the mean score plus 0.7 standard deviations. I always retain the local spatial and temporal neighborhood. A centroid-based residual approximates how skipped blocks affect the output.
+
+**December 14, 2026 · One matched pair of runs.** I used the same build, prompt and seed on a 16 GB Apple M4. Both requests specified four seconds of 832 × 480 video with audio and produced 107 frames. Server time excludes startup.
+
+| Stage | Dense | Sparse | Time saved |
+|---|---:|---:|---:|
+| Full server job | 40 min 00 s | 34 min 43 s | **13.2%** |
+| Denoising | 2,076.2 s | 1,758.2 s | **15.3%** |
+| VAE core decode | 310.2 s | 308.1 s | 2.1 s |
+
+The VAE timing anomaly from an earlier test did not recur. I ran sparse first, and even the two dense steps were faster in that run. The observed difference therefore cannot be attributed entirely to sparsity. The videos differed visually. I plan to reverse the run order, compare more scenes, and test 768p on M5 before drawing conclusions about speed or quality.
+
+##### Other video work
+
 - **Block-level cancellation.** Cancel used to be checked only between denoising steps, so a cancelled 15 s job could hold the GPU for about 220 s. The DiT now checks before each of its 50 blocks and the VAE before each temporal clip. It waits for in-flight GPU work and returns weight-stream slots so the SSD reader cannot deadlock, which bounds the wait to about one block (~4 s).
 - **Results on a 48 GB M5 Pro** (from the [showcase](https://h3-showcase.pages.dev/); peak memory of the largest process):
 
