@@ -7,7 +7,7 @@ redirect_from:
   - /about.html
 ---
 
-I am an M.S. student in Computer Engineering at the **University of California, San Diego**, advised by [Prof. Zhijian Liu](https://zhijianliu.com). I contribute to [Splash](https://github.com/incoai/splash), [Inco AI](https://inco.ai)’s open-source inference engine for Apple silicon. I work on speculative decoding and recurrent state management for language models, and I optimize sparse attention and Metal kernels for video generation.
+I am an M.S. student in Computer Engineering at the **University of California, San Diego**, advised by [Prof. Zhijian Liu](https://zhijianliu.com). My research on [Splash](https://github.com/incoai/splash), [Inco AI](https://inco.ai)’s open-source inference engine for Apple silicon, focuses on speculative decoding and recurrent state management for language models. I also optimize sparse attention and Metal kernels for video generation.
 
 I received my B.Eng. in Electronic Information Engineering from the joint program of UESTC and the University of Glasgow.
 
@@ -19,15 +19,17 @@ News
 - **Dec 2026** — In a [Pika-6 experiment on M4](#pika-6), a 480p video job took 34 min 43 s with sparse attention versus 40 min with dense attention. This was one matched pair of runs.
 - **Nov 2026** — Our [MiniMax-H3 showcase](https://h3-showcase.pages.dev/) shows text/image/video-to-video with audio running on a single 48 GB MacBook Pro.
 - **Oct 2026** — Integrated [ReplaySSM](https://arxiv.org/abs/2610.13778) into Splash's Gated DeltaNet decode path.
-- **Sep 2026** — Started my M.S. at UC San Diego and began contributing to [Splash](https://github.com/incoai/splash).
+- **Sep 2026** — Started my M.S. at UC San Diego and began research on [Splash](https://github.com/incoai/splash).
 - **Feb 2026** — [DiffuCell](https://doi.org/10.1016/j.engappai.2025.113507) published in *Engineering Applications of Artificial Intelligence*.
 - **Sep 2025** — My first-author paper on multi-active-IRS wireless networks appeared at IEEE PIMRC 2025.
 
-Open Source Contributions
+Open Source Research
 ======
+{: #open-source-contributions}
 
-### [Splash](https://github.com/incoai/splash) — LLM Inference and Video Generation
-*Sep 2026 – Present · [My pull requests](https://github.com/incoai/splash/pulls?q=is%3Apr+author%3AQiqi723)*
+### [Researcher on the Splash project](https://github.com/incoai/splash)
+{: #splash--llm-inference-and-video-generation}
+*LLM inference and video generation · Sep 2026 – Present · [My pull requests](https://github.com/incoai/splash/pulls?q=is%3Apr+author%3AQiqi723)*
 
 #### ReplaySSM for Gated DeltaNet speculative decoding
 
