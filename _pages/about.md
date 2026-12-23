@@ -27,7 +27,7 @@ Open Source Research
 ======
 {: #open-source-contributions}
 
-### [Researcher on the Splash project](https://github.com/incoai/splash)
+### [Splash](https://github.com/incoai/splash)｜[Inco AI](https://inco.ai) - AI infra Researcher
 {: #splash--llm-inference-and-video-generation}
 *LLM inference and video generation · Sep 2026 – Present · [My pull requests](https://github.com/incoai/splash/pulls?q=is%3Apr+author%3AQiqi723)*
 
