@@ -86,7 +86,7 @@ Work Experience
 ======
 
 ### Transcomputing — AI Inference Engineer
-*2026*
+*Jun 2026 – Sep 2026*
 
 Deployed the Qwen3-VL-4B vision encoder on the company's proprietary AI accelerator (Step4Edge / TopsInference stack).
 
@@ -95,20 +95,20 @@ Deployed the Qwen3-VL-4B vision encoder on the company's proprietary AI accelera
 - Integrated context-stage multimodal fusion: `pixel_values` of shape [B, 720, 720, 3] become image embeddings [B, 529, H], placed at the image-token positions of the text sequence.
 - Built an end-to-end validation and debugging pipeline across model construction, checkpoint preparation, generation, the model runner and example scripts.
 
+### Tsingmao Intelligence — Research Intern
+*EAGLE-3 speculative decoding on vLLM · Feb 2026 – May 2026*
+
+I studied when speculative decoding improves throughput for DeepSeek-R1-Distill-Llama-8B. I modeled speedup using tokens generated per round and the time each round took.
+
+- **Performance modeling.** In a linear regression on 60 runs, adding request concurrency and draft tree size to token acceptance rate raised in-sample R² from **0.02 to 0.79**.
+- **Profiling and evaluation.** I traced drafting, verification and rejection sampling with PyTorch Profiler and Nsight Systems. I measured speedups on prompts from HumanEval, MBPP, GSM8K, MATH, MT-Bench and Alpaca.
+- **Serving performance.** I compared 12 draft configurations at six concurrency levels on HumanEval. At 128 concurrent requests, a two-token chain delivered **23.9% higher output throughput** (3,766 to 4,666 tokens/s) and **16.1% lower time per output token** (29.22 to 24.53 ms) than a six-node tree.
+
 Research Experience
 ======
 
-### Performance evaluation of EAGLE speculative decoding on vLLM
-*Research Assistant · Feb 2026 – May 2026*
-
-- Reproduced EAGLE v1/v2/v3 and studied draft-target generation, tree attention, acceptance/rejection and how the versions differ.
-- Built an EAGLE-3 evaluation pipeline on vLLM 0.10.1 with DeepSeek-R1-Distill-Llama-8B and its draft model.
-- Evaluated 12 tree configurations on 32 HumanEval problems at batch sizes 1/8/16/32/64/128 with up to 32 proposal nodes per iteration; analyzed TTFT, TPOT, output tokens/s, speedup and acceptance to find high-throughput settings and negative-return breakpoints.
-- Profiled EAGLE-3 with PyTorch Profiler and Nsight Systems down to CUDA kernels and API calls to isolate overhead in proposal, verification and acceptance.
-- Built an analytical speedup model (draft proposal, target verification, rejection sampling, runtime overhead) and validated it on HumanEval, MBPP, GSM8K, MATH, MT-Bench and Alpaca.
-
 ### [DiffuCell](https://doi.org/10.1016/j.engappai.2025.113507): cell localization with diffusion models
-*Algorithm Engineer · Advisor: [Prof. Ruxiang Xu](https://www.med.uestc.edu.cn/info/1310/2343.htm), UESTC · Nov 2022 – May 2023*
+*Algorithm Engineer · Advisor: [Prof. Ruxiang Xu](https://www.med.uestc.edu.cn/info/1310/2343.htm), UESTC*
 
 - Reformulated density-map regression as recovering narrow-kernel density maps from Gaussian noise, which avoids background-noise accumulation and unstable gradients under sparse supervision.
 - Designed Attention Map Guidance: intermediate U-Net self-attention maps combined with Gaussian-blurred masks guide denoising toward low-contrast and ambiguous cells.
@@ -134,7 +134,7 @@ Research Experience
 Publications
 ======
 
-- **Wenqi Ye**, Dong Wang, Weidong Mei, and Zhi Chen. "Multi-Active-IRS-Aided Wireless Network: Performance Analysis and IRS-User Association." *IEEE International Symposium on Personal, Indoor and Mobile Radio Communications (PIMRC)*, 2025. **First author.**
+- **Wenqi Ye**, Weidong Mei, Dong Wang, and Zhi Chen. "[Multi-Active-IRS-Aided Wireless Network: Performance Analysis and IRS-User Association](https://doi.org/10.1109/PIMRC62392.2025.11275082)." *IEEE International Symposium on Personal, Indoor and Mobile Radio Communications (PIMRC)*, 2025. **First author.**
 - Wei Liu, Chao Xu, Ying Yuan, **Wenqi Ye**, Huan Xiong, Wenqiao Qiu, Lili Guo, Xinda Li, XuLong Li, and Ruxiang Xu. "[Improving Cell Localization with Attention-Guided Diffusion Models](https://doi.org/10.1016/j.engappai.2025.113507)." *Engineering Applications of Artificial Intelligence*, vol. 165, 2026.
 
 Honors
