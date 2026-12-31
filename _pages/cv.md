@@ -7,6 +7,6 @@ redirect_from:
   - /resume
 ---
 
-[Open Wenqi Ye’s CV (PDF)]({{ site.baseurl }}/files/Wenqi_Ye_Resume.pdf)
+[Open Wenqi Ye’s CV (PDF)](https://qiqi723.github.io/Wenqi_Ye.github.io/files/Wenqi_Ye_Resume.pdf)
 
-[Research and work experience]({{ site.baseurl }}/#work-experience) · [Publications]({{ site.baseurl }}/#publications)
+[Research and work experience](https://qiqi723.github.io/Wenqi_Ye.github.io/#work-experience) · [Publications](https://qiqi723.github.io/Wenqi_Ye.github.io/#publications)
