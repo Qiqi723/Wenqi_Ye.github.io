@@ -8,6 +8,8 @@
 #      Markdown formatted page while the second is generated using JSON.
 
 main:
+  - title: "Blog"
+    url: https://qiqi723.github.io/Wenqi_Ye.github.io/blog/
   - title: "CV"
     url: /files/Wenqi_Ye_Resume.pdf
 
